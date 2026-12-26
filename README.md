@@ -55,6 +55,7 @@ in the `UTBImGuiExamplesMenuBar` class is used to register and manage example wi
 - **Docking** — Example docking space in the games viewport.
 - **ImPlot Examples** — Runtime graph examples using live engine timing data.
 - **ImPlot3D Examples** — 3D plotting example showing player movement history in 3D space.
+- **ImGuizmo Example** — White cube in the world with a gizmo for dragging it around while the example menu bar is open.
 - **NetImgui Handling** — Visibility bindings for active connections through NetImgui.
 
 | Example Window                              | Description                                                   |

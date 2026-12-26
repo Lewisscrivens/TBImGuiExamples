@@ -15,6 +15,7 @@ THIRD_PARTY_INCLUDES_END
 #include <TBImGuiTypes.h>
 #include <TBImGuiSettings.h>
 
+#include "TBImGuiExamplesGizmo.h"
 #include "TBImGuiExamplesInput.h"
 #include "TBImGuiExamplesSettings.h"
 
@@ -201,6 +202,12 @@ void UTBImGuiExamplesSubsystem::OnImGuiFrame()
 		}
 		
 		ExampleMenuBar->DrawMenuBar();
+		
+		// Example gizmo for dragging a cube around the world.
+		if (UTBImGuiExamplesGizmoSubsystem* const GizmoSubsystem = GetValid(UWorld::GetSubsystem<UTBImGuiExamplesGizmoSubsystem>(GetWorld())))
+		{
+			GizmoSubsystem->DrawGizmo();
+		}
 	}
 	
 	// Always draw windows so we can still see the content while playing.

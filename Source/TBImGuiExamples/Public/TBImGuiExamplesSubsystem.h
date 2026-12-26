@@ -18,6 +18,7 @@
 ///  - Implementation of ImGui and ImPlots demo / examples windows registered onto the menu bar.
 ///  - List of all actors in the game world rendered in an ImGui window.
 ///  - Unreal engine texture rendered in an ImGui window.
+///  - ImGuizmo gizmo for dragging a cube around the game world.
 ///  
 ///  These are registered with an example menu bar and window system.
 ///  
