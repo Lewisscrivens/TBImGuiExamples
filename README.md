@@ -25,6 +25,7 @@ An example project showcasing runtime and editor usage of the [TBImGui](https://
 - [Project Configuration](#-project-configuration)
 - [Commands](#-commands)
 - [TBImGui Plugin](#-tbimgui-plugin)
+- [TBDebug Plugin](#-tbdebug-plugin)
 
 <p>&nbsp;</p>
 
@@ -151,3 +152,7 @@ Project Settings > Toolbox > ImGui Toolbox Examples
 This project is built around the **TBImGui** plugin.
 
 If you are looking for plugin instructions or documentation; see [TBImGui](https://github.com/Lewisscrivens/TBImGui).
+
+## 📦 TBDebug Plugin
+
+Debug Toolbox is my engine debug toolset built off the TBImGui backend check it out [here](https://github.com/Lewisscrivens/TBDebug).
