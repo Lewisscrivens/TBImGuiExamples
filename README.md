@@ -85,28 +85,20 @@ At runtime the project creates a `UTBImGuiExamplesSubsystem` when the TBImGui ru
 The subsystem binds into the active ImGui context and draws example content every frame. An ImGui menu bar implemented
 in the `UTBImGuiExamplesMenuBar` class is used to register and manage example windows using Unreal Engine's reflection system.
 
-- `UTBImGuiExamplesSubsystem` — Handles per game-instance registry of example content using the `ExampleMenuBar`.
-- `UTBImGuiExamplesMenuBar` — Contains example logic for a simple runtime ImGui menu bar and window management system.
-- **Input** — Example input handling for showing/hiding ImGui content while returning control to the game with full NetImgui support.
-- **Docking** — Example docking space in the games viewport.
-- **ImPlot Examples** — Runtime graph examples using live engine timing data.
-- **ImPlot3D Examples** — 3D plotting example showing player movement history in 3D space.
-- **ImGuizmo Example** — White cube in the world with a gizmo for dragging it around while the example menu bar is open.
-- **NetImgui Handling** — Visibility bindings for active connections through NetImgui.
-
-| Example Window                              | Description                                                   |
-|---------------------------------------------|---------------------------------------------------------------|
-| **UTBImGuiExamplesWindow_Actors**           | Unreal editor world details panel within an ImGui window.     |
-| **UTBImGuiExamplesWindow_Texture**          | Unreal engine custom texture rendered within an ImGui window. |
-| **UTBImGuiExamplesWindow_UnitGraph**        | Unreal engines `Unit Graph` command in ImGui via ImPlot.      |
-| **UTBImGuiExamplesWindow_PlayerHistory**    | ImPlot3D example of live 3D trail of player location history. |
-| **UTBImGuiExamplesWindow_TBImGuiDemo**      | Custom TBImGui demo window showcasing Unreal binding.         |
-| **UTBImGuiExamplesWindow_ImGuiDemo**        | Demo window for ImGui `ImGui::ShowDemoWindow()`               |
-| **UTBImGuiExamplesWindow_ImPlotDemo**       | Demo window for ImPlot `ImPlot::ShowDemoWindow()`             |
-| **UTBImGuiExamplesWindow_ImPlot3DDemo**     | Demo window for ImPlot3D `ImPlot3D::ShowDemoWindow()`         |
-| **UTBImGuiExamplesWindow_ImGuiDebugLog**    | Dear ImGui's default debug log window.                        |
-| **UTBImGuiExamplesWindow_ImGuiMetrics**     | Dear ImGui's default metrics window.                          |
-| **UTBImGuiExamplesWindow_ImGuiStyleEditor** | Dear ImGui's default style menu.                              |
+| Example            | Description                                                                                        | Where                                                                                                         |
+|--------------------|----------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------|
+| **Menu Bar**       | A menu bar that finds the example windows automatically and opens them.                            | [TBImGuiExamplesMenuBar](Source/TBImGuiExamples/Private/TBImGuiExamplesMenuBar.cpp)                           |
+| **Docking**        | A docking space over the game's viewport.                                                          | [TBImGuiExamplesSubsystem](Source/TBImGuiExamples/Private/TBImGuiExamplesSubsystem.cpp)                       |
+| **Key Bindings**   | Showing and hiding the debug content with `F6` or `Gamepad Special Left`.                          | [TBImGuiExamplesLocalPlayerSubsystem](Source/TBImGuiExamples/Private/TBImGuiExamplesLocalPlayerSubsystem.cpp) |
+| **Input Mode**     | Giving ImGui the focus and freeing the mouse while the content is visible.                         | [TBImGuiExamplesInput](Source/TBImGuiExamples/Private/TBImGuiExamplesInput.cpp)                               |
+| **NetImgui**       | Showing the content when a NetImgui server connects and hiding it on disconnect.                   | [TBImGuiExamplesSubsystem](Source/TBImGuiExamples/Private/TBImGuiExamplesSubsystem.cpp)                       |
+| **Gizmo**          | A white cube you can drag around the world with ImGuizmo while the menu bar is open.               | [TBImGuiExamplesGizmo](Source/TBImGuiExamples/Private/TBImGuiExamplesGizmo.cpp)                               |
+| **Actor List**     | Every actor in the world, with search, sorting and options to hide or destroy them.                | [TBImGuiExamplesWindows](Source/TBImGuiExamples/Private/TBImGuiExamplesWindows.cpp)                           |
+| **Texture**        | A texture created in code and drawn in a window, with NetImgui support.                            | [TBImGuiExamplesWindows](Source/TBImGuiExamples/Private/TBImGuiExamplesWindows.cpp)                           |
+| **Unit Graph**     | Unreal's `stat unitgraph` timings plotted live with ImPlot.                                        | [TBImGuiExamplesWindows](Source/TBImGuiExamples/Private/TBImGuiExamplesWindows.cpp)                           |
+| **Player History** | A 3D trail of where the player has been, plotted with ImPlot3D.                                    | [TBImGuiExamplesWindows](Source/TBImGuiExamples/Private/TBImGuiExamplesWindows.cpp)                           |
+| **Toolbox Demo**   | TBImGui's own demo window, showing its Unreal helpers.                                             | [TBImGuiExamplesWindows](Source/TBImGuiExamples/Private/TBImGuiExamplesWindows.cpp)                           |
+| **Library Demos**  | The demo windows for ImGui, ImPlot and ImPlot3D, plus ImGui's debug log, metrics and style editor. | [TBImGuiExamplesWindows](Source/TBImGuiExamples/Private/TBImGuiExamplesWindows.cpp)                           |
 
 <p>&nbsp;</p>
 
@@ -116,9 +108,11 @@ Editor examples are registered by the `TBImGuiExamplesEditor` module when the TB
 
 These examples can be accessed from the editor's `Tools > ImGui > ImGui Examples` submenu.
 
-- **Slate Window** — ImGui context and content rendered within a custom `SWindow`.
-- **Slate Tabs** — ImGui context and content rendered within a 'SDockTab'.
-- **Editor Main Frame** — ImGui window rendered in the editor main frame.
+| Example               | Description                                                      | Where                                                                                   |
+|-----------------------|------------------------------------------------------------------|-----------------------------------------------------------------------------------------|
+| **Slate Window**      | ImGui content in its own `SWindow`.                              | [TBImGuiExamplesEditor](Source/TBImGuiExamplesEditor/Private/TBImGuiExamplesEditor.cpp) |
+| **Slate Tabs**        | ImGui, ImPlot and ImPlot3D demos, each in a dockable `SDockTab`. | [TBImGuiExamplesEditor](Source/TBImGuiExamplesEditor/Private/TBImGuiExamplesEditor.cpp) |
+| **Editor Main Frame** | An ImGui window drawn in the editor's main frame.                | [TBImGuiExamplesEditor](Source/TBImGuiExamplesEditor/Private/TBImGuiExamplesEditor.cpp) |
 
 <img width="400" height="200" alt="UnrealEditor_Sdvvwj14os" src="https://github.com/user-attachments/assets/078291f3-3076-4d95-9746-7ce663a14e9c" />
 
