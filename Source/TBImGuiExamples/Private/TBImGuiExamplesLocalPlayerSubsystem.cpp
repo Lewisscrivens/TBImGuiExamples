@@ -28,7 +28,7 @@ void UTBImGuiExamplesLocalPlayerSubsystem::PlayerControllerChanged(APlayerContro
 		return;
 	}
 	
-	// Bind commands for keyboard and gamepad for opening the example content with F1 and gamepad special left.
+	// Bind commands for keyboard and gamepad for opening the example content with F6 and gamepad special left.
 	InitializeImGuiCommand(InPlayerController);
 	
 	// Update input state since our player controller just finished initializing.
@@ -60,10 +60,10 @@ void UTBImGuiExamplesLocalPlayerSubsystem::InitializeImGuiCommand(APlayerControl
 		return false;
 	};
 	
-	if (!AlreadyBoundToKey(EKeys::F1))
+	if (!AlreadyBoundToKey(EKeys::F6))
 	{
 		FKeyBind KeyBind;
-		KeyBind.Key = EKeys::F1;
+		KeyBind.Key = EKeys::F6;
 		KeyBind.Command = TEXT("TB.ImGuiExamples.ToggleImGuiContent");
 		PlayerInput->DebugExecBindings.Add(KeyBind);
 	}

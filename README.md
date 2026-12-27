@@ -2,7 +2,7 @@
 
 # ImGui Toolbox Example Project
 
-![UE Version](https://img.shields.io/badge/UE-5.8-blue)
+![UE Version](https://img.shields.io/badge/UE-5.9-blue)
 ![GitHub issues](https://img.shields.io/github/issues/Lewisscrivens/TBImGuiExamples)
 ![GitHub discussions](https://img.shields.io/github/discussions/Lewisscrivens/TBImGuiExamples)
 
@@ -17,11 +17,11 @@ An example project showcasing runtime and editor usage of the [TBImGui](https://
 
 - [Preview](#-preview)
 - [Requirements](#-requirements)
-- [Runtime Examples](#-runtime-examples)
-- [Editor Examples](#-editor-examples)
 - [Getting Started](#-getting-started)
     - [Runtime](#Runtime)
     - [Editor](#Editor)
+- [Runtime Example Content](#-runtime-examples-content)
+- [Editor Example Content](#-editor-example-content)
 - [Project Configuration](#-project-configuration)
 - [Commands](#-commands)
 - [TBImGui Plugin](#-tbimgui-plugin)
@@ -36,13 +36,49 @@ An example project showcasing runtime and editor usage of the [TBImGui](https://
 
 ## 💻 Requirements
 
-- Unreal Engine **5.7**.
+- Unreal Engine **5.9** or greater. (There may be older versions but I only support the last 2 releases!)
 - Windows or Linux desktop platforms.
 - The bundled [TBImGui](https://github.com/Lewisscrivens/TBImGui) plugin.
 
 <p>&nbsp;</p>
 
-## 🎮 Runtime Examples
+## 🚀 Getting Started
+
+1. Clone the project along with its plugins:
+
+```bash
+git clone --recurse-submodules https://github.com/Lewisscrivens/TBImGuiExamples.git
+```
+
+2. Open `TBImGuiExamples.uproject` and let it build the missing modules, or generate the project files and build it from your IDE.
+
+3. Press play in editor and use the `F6` key or the `Gamepad Special Left` to open the debugger.
+
+> [!TIP]
+> If you have already cloned the project and the `Plugins` folders are empty, run `git submodule update --init` to update them.
+
+### Runtime
+
+Press play in editor and use the `F6` key to toggle the ImGui content. 
+If playing on a gamepad, you can use the `Special Left` button. 
+There is also a command to toggle ImGui content `TB.ImGuiExamples.ToggleImGuiContent`.
+
+#### Controls
+
+| Action                 | Keyboard & Mouse    | Gamepad              	|
+|------------------------|---------------------|------------------------|
+| **Move**               | `W` `A` `S` `D`     | `Left stick`           |
+| **Look**               | `Mouse`             | `Right stick`          |
+| **Jump**               | `Space`             | `Bottom face button`   |
+| **Open the debugger**  | `F6`                | `Gamepad special left` |
+
+### Editor 
+
+Under the `Tools` menu, open the `ImGui Examples` submenu to access all the editor examples.
+
+<p>&nbsp;</p>
+
+## 🎮 Runtime Example Content
 
 At runtime the project creates a `UTBImGuiExamplesSubsystem` when the TBImGui runtime context is available.
 
@@ -74,7 +110,7 @@ in the `UTBImGuiExamplesMenuBar` class is used to register and manage example wi
 
 <p>&nbsp;</p>
 
-## 🛠️ Editor Examples
+## 🛠️ Editor Example Content
 
 Editor examples are registered by the `TBImGuiExamplesEditor` module when the TBImGui editor context is enabled.
 
@@ -85,26 +121,6 @@ These examples can be accessed from the editor's `Tools > ImGui > ImGui Examples
 - **Editor Main Frame** — ImGui window rendered in the editor main frame.
 
 <img width="400" height="200" alt="UnrealEditor_Sdvvwj14os" src="https://github.com/user-attachments/assets/078291f3-3076-4d95-9746-7ce663a14e9c" />
-
-<p>&nbsp;</p>
-
-## 🚀 Getting Started
-
-To get started, clone and open the project in Unreal Engine.
-
-```bash
-git clone https://github.com/Lewisscrivens/TBImGuiExamples.git
-```
-
-### Runtime
-
-Press play in editor and use the `F1` key to toggle the ImGui content. 
-If playing on a gamepad, you can use the `Special Left` button. 
-There is also a command to toggle ImGui content `TB.ImGuiExamples.ToggleImGuiContent`.
-
-### Editor 
-
-Under the `Tools` menu, open the `ImGui Examples` submenu to access all the editor examples.
 
 <p>&nbsp;</p>
 

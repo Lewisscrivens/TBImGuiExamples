@@ -193,9 +193,9 @@ void UTBImGuiExamplesSubsystem::OnImGuiFrame()
 		ImGui::DockSpaceOverViewport(0, nullptr, ImGuiDockNodeFlags_PassthruCentralNode 
 			| ImGuiDockNodeFlags_NoDockingOverCentralNode);
 		
-		// Toggle the visibility of the ImGui examples content with F1 or 
+		// Toggle the visibility of the ImGui examples content with F6 or 
 		// gamepad special left if ImGui has input focus.
-		if (ImGui::IsKeyPressed(ImGui::ToImGuiKey(EKeys::F1)) || 
+		if (ImGui::IsKeyPressed(ImGui::ToImGuiKey(EKeys::F6)) || 
 			ImGui::IsKeyPressed(ImGui::ToImGuiKey(EKeys::Gamepad_Special_Left)))
 		{
 			SetImGuiVisibility(false);
